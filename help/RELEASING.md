@@ -2,6 +2,59 @@
 
 Run these instructions from a checkout containing the desired fixes. This branch is not automatically the same as the latest published tag. A build creates a local archive; a pushed release tag publishes through GitHub Actions.
 
+## Release and publish checklist
+
+Pushing a version tag creates the GitHub Release. Uploading its archive to S3
+and running **Publish website** makes that release available on the website and
+through the custom Package Control repository.
+
+1. **Prepare the release.** On a release preparation branch, bump `VERSION`
+   to the new version, for example `1.2.1` for a patch after `1.2.0`. Fetch
+   tags with `git fetch --tags` and generate the full changelog with
+   `python3 scripts/generate_release_notes.py`. Review and commit the notes,
+   run the checks below, then merge the release PR into `master`. Keep
+   `website/release.json` pointed at the currently offered release for now.
+2. **Tag the tested commit.** After CI passes, update local `master` and confirm
+   that `HEAD` is the intended release commit, `VERSION` matches the tag, and
+   the tag is unused. For the `1.2.1` example, run:
+
+   ```bash
+   git switch master
+   git pull --ff-only gh master
+   git tag -a v1.2.1 -m "Release v1.2.1"
+   git push gh refs/tags/v1.2.1
+   ```
+
+   The tag triggers **Build Sublime Package**. After the quality gate passes,
+   Actions generates the full release notes, builds the archive, and attaches
+   `gai.sublime-package` to the GitHub Release.
+3. **Upload the release asset to S3.** Download the exact `gai.sublime-package`
+   attached to the GitHub Release. Manually upload it to `promptility-assets`
+   at `GAI/releases/v1.2.1/gai.sublime-package`, substituting your release
+   version. Generate its signed HTTPS download URL and set the
+   `GAI_PACKAGE_URL` Actions secret to the complete URL, including the query
+   string. Website setup and publication
+4. **Select and publish the release.** Update `website/release.json` with the
+   release version, date, and any changes to compatibility or libraries.
+   The catalog uses the signed URL from `GAI_PACKAGE_URL` by default. To
+   use a separate unsigned HTTPS mirror, set `public_package_url` to its
+   URL. Update the version, date, and download link for each public release.
+   The workflow generates the schema 3 manifest at
+   [packages.json](https://promptility.github.io/GAI-pages-pub/packages.json)
+   for the Package Control channel entry.
+   Commit the selection and run **Publish website** from the branch containing
+   that update. Leave **publish** unchecked for the first run and inspect the
+   `gai-website` preview artifact. Run it again with **publish** checked.
+   The workflow verifies the uploaded archive, computes its checksum, and
+   updates the website and `repository.json`.
+5. **Verify the public result.** Open the published site, confirm that
+   both `repository.json` and `packages.json` advertise the new version, and
+   verify that the published archive link downloads in a browser without signing in. If Sublime uses a local copy of the repository manifest, refresh
+   it before testing the Package Control upgrade.
+
+For an already tagged release, start at step 3 once the GitHub Release asset
+is available. Use the existing tag and version throughout.
+
 ## Prepare a version
 
 You can bump `VERSION` on a release-preparation branch independently of the

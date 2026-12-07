@@ -6,15 +6,16 @@
       "description": "General AI",
       "author": "Promptility",
       "homepage": "https://promptility.github.io/GAI-pages-pub/",
+      "issues": "https://github.com/promptility/GAI-issues/issues",
       "releases": [
         {
-          "version": "1.2.0",
-          "date": "2026-11-13 00:00:00",
+          "version": "1.2.1",
+          "date": "2026-12-07 00:00:00",
           "sublime_text": ">=4213",
           "platforms": [
             "*"
           ],
-          "url": "https://sos-ch-dk-2.exo.io/promptility-assets/GAI/releases/v1.2.0/gai.sublime-package?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=EXO79309f0ee12d77aee4685818%2F20261118%2Fch-dk-2%2Fs3%2Faws4_request&X-Amz-Date=20261118T203643Z&X-Amz-Expires=17280000&X-Amz-SignedHeaders=host&x-id=GetObject&X-Amz-Signature=d5840663604c8baaa925fdbc909bc82418fd0b9051f3d5230a092da791663b75"
+          "url": "https://sos-ch-dk-2.exo.io/promptility-assets/GAI/releases/v1.2.1/gai.sublime-package?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=EXO79309f0ee12d77aee4685818%2F20261207%2Fch-dk-2%2Fs3%2Faws4_request&X-Amz-Date=20261207T141054Z&X-Amz-Expires=17280000&X-Amz-SignedHeaders=host&x-id=GetObject&X-Amz-Signature=1a5437c784be3dd8a2c528b7a8a796d813e1a2b872629ee3d68f8d649aa4fa26\n"
         }
       ]
     }

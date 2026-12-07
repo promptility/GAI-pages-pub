@@ -4,6 +4,19 @@ Open **GAI: Settings** and edit the user file at `Packages/User/GAI.sublime-sett
 
 Copy [example_config.json](https://github.com/promptility/GAI-pages-pub/blob/main/example_config.json), replace its API key, and adjust the model. Complete alternatives are in [examples](https://github.com/promptility/GAI-pages-pub/tree/main/examples) and [the provider guide](https://github.com/promptility/GAI-pages-pub/blob/main/help/PROVIDERS.md). Settings contain literal strings: `${OPENAI_API_KEY}` and `$OPENAI_API_KEY` are not expanded by GAI.
 
+## Recover from invalid settings
+
+If GAI cannot read your settings or finds invalid values, it starts with safe
+defaults and enters recovery mode. While in recovery, **GAI: Settings** is the
+only GAI entry in the command palette. The console explains why GAI is in
+recovery, and GAI stops any pending requests.
+
+Open **GAI: Settings**, fix or remove the invalid entries in the User pane, and
+save. GAI restores its commands and writes a recovery message to the console
+after the settings validate. You can also set the User pane to an empty object
+(`{}`) to return to the shipped defaults. A model request still needs a valid
+provider credential.
+
 ## Small working configuration
 
 ```json
@@ -29,7 +42,7 @@ Copy [example_config.json](https://github.com/promptility/GAI-pages-pub/blob/mai
 
 ## Settings actually used by this checkout
 
-Values below are code fallbacks when a key is absent. Packaged defaults can supply different values, so check both panes of **GAI: Settings**.
+Values below are code fallbacks when a key is absent. Packaged defaults can supply different values, so check both panes of **GAI: Settings** or **Preferences: GAI Settings**. The shipped settings file lists active defaults and commented examples for optional options.
 
 | Key | Location | Fallback / meaning |
 |---|---|---|
@@ -38,6 +51,8 @@ Values below are code fallbacks when a key is absent. Packaged defaults can supp
 | `open_ai_base` | `oai`, command, alternate | Required hostname for model requests |
 | `open_ai_endpoint` | Same | Required Chat Completions path |
 | `open_ai_key` | Same | Required provider credential; no automatic environment lookup |
+| `open_ai_headers` | Same | Extra provider headers as a string-to-string object |
+| `model_discovery` | Provider profile | Provider-specific catalog settings, such as Azure subscription details or Google authentication mode |
 | `model` | Same | `gpt-4`; select a model supported by your account and payload |
 | `persona` | Same | `You are a helpful AI Assistant`; system-message text |
 | `prompt` | Same | Empty string; precedes the instruction and selected text |
@@ -129,14 +144,14 @@ and OpenRouter reasoning.
 
 | Settings section | Command | Shipped palette entry |
 |---|---|---|
-| `command_generate` | `generate_code_generator` | Generate text |
-| `command_edits` | `edit_code_generator` | Edit ... |
-| `command_edits` | `combined_edit_code_generator` | Combined Edit ... |
-| `command_instruct` | `instruct` | Instruct ... |
-| `command_question` | `ask` (`question` alias) | Ask ... |
-| `command_write` | `write_code_generator` | None |
-| `command_completions` | `complete_code_generator` | None |
-| `command_whiten` | `whiten_code_generator` | None; identifier renaming |
+| `command_generate` | `gai_generate_code_generator` | Generate text |
+| `command_edits` | `gai_edit_code_generator` | Edit ... |
+| `command_edits` | `gai_combined_edit_code_generator` | Combined Edit ... |
+| `command_instruct` | `gai_instruct` | Instruct ... |
+| `command_question` | `gai_ask` (`gai_question` alias) | Ask ... |
+| `command_write` | `gai_write_code_generator` | None |
+| `command_completions` | `gai_complete_code_generator` | None |
+| `command_whiten` | `gai_whiten_code_generator` | None; identifier renaming |
 
 Select one or more regions (Generate, Edit, and Instruct also accept empty carets). Edit, Generate, and Instruct submit an independent request for each region, using one alternate selection for the batch. Combined Edit sends the region texts together, separated by blank lines in buffer order, and appends one answer after the last region. Its final selection may be an empty caret marking the output location; earlier selections must contain text. The caret is excluded from the collated input. It uses `command_edits` settings and always preserves the source selections.
 
@@ -153,7 +168,7 @@ selected source text and keeps its final-caret output-anchor behavior.
 
 Each request tracks its region as other outputs shift the buffer, and can be cancelled independently with **GAI: Cancel task ...**.
 
-Ask uses the existing `command_question` settings section for compatibility. The old `question` command remains an alias, including custom shortcuts; new bindings should use `ask`. With no highlighted text, the whole
+Ask uses the existing `command_question` settings section for compatibility. Use `gai_ask` or its alias `gai_question` in Sublime keymaps and command calls. With no highlighted text, the whole
 buffer becomes context; multiple highlights are joined with blank lines in
 buffer order. Its recent questions are stored per buffer in
 `gai_question_history_prompts`, independently of Edit/Instruct history.
@@ -279,57 +294,49 @@ Use an absolute `operation.log_file` path when file output is needed. Console lo
 
 ## Keyboard shortcuts
 
-Shortcuts are disabled on first installation. Run **GAI: Enable keybindings ...**
-to enable them, or **GAI: Disable keybindings** to disable them. This saves
-`keybindings_enabled` in your user GAI settings (default: `false`) and takes
-effect immediately. Your custom sequences are preserved when disabling them.
+GAI’s optional shortcuts are disabled on first installation. They are defined
+in the shipped [GAI.sublime-keymap.example](https://github.com/promptility/GAI-pages-pub/blob/main/GAI.sublime-keymap.example).
 
-Use **GAI: Edit Keybindings ...** to open the GAI defaults and user settings side
-by side. Edit the `shortcuts` section in the user pane; opening the editor does
-not enable shortcuts. You can also use **Preferences → Package Settings → GAI →
-Key Bindings**. The same menu contains **Enable Keybindings** and **Disable
-Keybindings**.
+1. Run **GAI: Edit Keybindings ...** to create or open
+   `Packages/User/GAI.sublime-keymap.example`. Edit and save that copy. Use
+   Sublime’s keymap syntax and remove any binding you do not want. The example
+   filename keeps the file inactive while you edit it.
+2. Run **GAI: Enable keybindings ...** to install the saved personal example,
+   or the shipped example if you have no personal copy, at
+   `Packages/GAI Shortcuts/Default.sublime-keymap`. Run the command again
+   after saving changes to apply them. For manual installation, open
+   **Preferences → Browse Packages...**, create the `GAI Shortcuts` directory
+   if needed, and copy the example into it as `Default.sublime-keymap`.
+   You can instead merge the binding objects into your existing User keymap
+   through **Preferences: Key Bindings**. Keep a single top-level array.
+3. Run **GAI: Disable keybindings** to remove the dedicated active keymap.
+   If it differs from the selected example, both Enable and Disable ask
+   before changing it. Confirming saves a `.bak` file beside the active keymap.
+   Cancelling leaves the keymap as it was. To recover a backup, copy its
+   contents into the personal example and run Enable again. If you merged
+   bindings into the User keymap, remove those entries there to disable them.
 
-Set `shortcuts` at the root of your **user** `GAI.sublime-settings` object. Keys
-are GAI command names or dropdown paging actions; values are lists of sequential key presses. An empty
-list disables that command's shortcut. Unspecified commands retain the defaults
-listed in the README. Changes apply immediately without restarting Sublime:
+All three actions are also available under **Preferences → Package Settings →
+GAI**. Existing active keymaps stay in place on reload. If you previously
+stored sequences under `shortcuts` in `GAI.sublime-settings`, transfer each
+sequence to the matching binding’s `keys` array. For example, to move an Ask
+shortcut, edit the `keys` array of the binding whose `args.command` is
+`gai_ask`. Then remove the old `shortcuts` and `keybindings_enabled` entries
+from your user settings. The active keymap now determines whether the
+shortcuts are enabled.
 
-```json
-{
-    "keybindings_enabled": true,
-    "shortcuts": {
-        "generate_code_generator": ["ctrl+m", "g"],
-        "edit_code_generator": ["ctrl+m", "e"],
-        "instruct": ["ctrl+m", "i"],
-        "combined_edit_code_generator": ["ctrl+m", "b"],
-        "ask": ["ctrl+m", "q"],
-        "gai_select_model": ["f8"],
-        "gai_cancel_task": []
-    }
-}
-```
+The prefix `primary+shift+y` means Ctrl+Shift+Y on Windows and Linux and
+Command+Shift+Y on macOS. Release it before pressing the second key. Use
+`ctrl` for literal Ctrl or `command` for Command on macOS. Edit, Instruct,
+Combined Edit, and Ask use the example’s `show_overlay` bindings to open
+their instruction palettes. Preserve those entries’ arguments and contexts
+when changing their key sequences.
 
-Ctrl+M is already assigned to Sublime's matching-bracket command. Using it as a
-prefix can interfere with that command; the defaults therefore use Ctrl+Shift+Y.
-Press and release the prefix before the second key. GAI shortcuts apply in editor
-buffers and do not intercept typing in palettes, console inputs, or panel inputs.
-Edit, Instruct, Combined Edit, and Question shortcuts open their instruction
-palettes, preserving recent-prompt navigation.
-
-When keybindings are enabled, **Page Up** and **Page Down** in GAI dropdowns move
-the highlight by 10 rows in the current filtered result order. Set `quick_panel_page_size` at the
-root of GAI settings to change that distance (1–100 rows). Remap or disable the
-keys using `shortcuts.gai_quick_panel_page_up` and
-`shortcuts.gai_quick_panel_page_down`, with defaults `["pageup"]` and
-`["pagedown"]`. These bindings apply only while a GAI dropdown has focus;
-editor navigation and other packages' dropdowns retain their normal bindings.
-Enter accepts the highlighted result and Escape cancels as usual.
-
-GAI manages `Packages/GAI Shortcuts/Default.sublime-keymap` from these settings.
-Do not edit that generated file; it is removed when GAI unloads. Your existing
-User keymap stays untouched. You may also use Sublime's **Preferences: Key
-Bindings** for native bindings; later User bindings can override GAI bindings.
+**Page Up** and **Page Down** move through GAI dropdowns when they have
+focus. Edit their `gai_page_quick_panel` bindings in the example to change the
+keys, or set `quick_panel_page_size` in GAI settings to change the distance
+(default 10, range 1–100). Enter accepts the highlighted result and Escape
+cancels as usual.
 
 ## Buffer and window model selection
 
@@ -337,7 +344,7 @@ Bindings** for native bindings; later User bindings can override GAI bindings.
 (including discovered models when provider discovery is enabled). After choosing
 a model, a second palette offers **This buffer** and **This window**. Cancelling
 either palette leaves all current selections unchanged. The shortcut is
-**Ctrl+Shift+Y**, then **M**, configurable as `shortcuts.gai_select_model`.
+the GAI shortcut prefix followed by **M**, configurable in the keymap entry for `gai_select_model`.
 
 An explicit selection suppresses the model picker for subsequent Generate, Edit,
 Instruct, Combined Edit and Question calls in that scope. Buffer selections take
@@ -384,8 +391,8 @@ Switching provider discovery to a different connection temporarily suspends
 choices absent from that connection's model list.
 
 The former `gai_set_buffer_model` command remains available to existing custom
-bindings, with its former buffer-only behavior. Its default shortcut is now
-empty; new bindings should use `gai_select_model`. It affects new Question
+bindings, with its former buffer-only behavior. The shipped example assigns
+a shortcut to `gai_select_model`. It affects new Question
 conversations, while Select model applies to subsequent calls in existing ones.
 
 ### Provider model discovery
@@ -407,8 +414,7 @@ only the selected connection. GAI uses that connection's complete profile,
 including its endpoint, credentials and explicitly configured tools. Command-specific
 connection fields are replaced by this window selection; prompt and tool
 settings remain configured. The model
-picker can be opened using **GAI: Select model ...** or **GAI: Change Question
-Model ...**; commands configured to ask for a model also use the discovered list.
+picker can be opened using **GAI: Select model ...** or **GAI: Change Ask Model ...**; commands configured to ask for a model also use the discovered list.
 An existing Question conversation keeps its selected model unless a scoped
 Select model choice applies or its Question model is changed explicitly. Enabling/disabling does not change requests already in progress.
 Buffer model preferences remain shared across cloned views; a preference for a
@@ -509,8 +515,8 @@ calls. Tool permissions remain those of the selected profile.
 
 Generate, Edit, Combined Edit, and Instruct insert the first alternative once all
 samples succeed. Ask conversations remain unchanged. Use **GAI: Choose Generation
-...** (Ctrl+Shift+Y then V), **GAI: Next Generation** (then N), or **GAI: Previous
-Generation** (then P). These shortcuts are configurable under `shortcuts` as
+...** (shortcut prefix followed by V), **GAI: Next Generation** (then N), or **GAI: Previous
+Generation** (then P). These shortcuts are configurable in the keymap entries for
 `gai_choose_generation`, `gai_next_generation`, and `gai_previous_generation`.
 The palette supports the usual filtering and PageUp/PageDown navigation.
 

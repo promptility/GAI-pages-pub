@@ -1,0 +1,88 @@
+[
+    {
+        "keys": ["primary+shift+y", "g"],
+        "command": "gai_generate_code_generator",
+        "context": [{"key": "gai_command_shortcut", "operand": true}]
+    },
+    {
+        "keys": ["primary+shift+y", "e"],
+        "command": "show_overlay",
+        "context": [{"key": "gai_command_shortcut", "operand": true}],
+        "args": {"overlay": "command_palette", "command": "gai_edit_code_generator"}
+    },
+    {
+        "keys": ["primary+shift+y", "i"],
+        "command": "show_overlay",
+        "context": [{"key": "gai_command_shortcut", "operand": true}],
+        "args": {"overlay": "command_palette", "command": "gai_instruct"}
+    },
+    {
+        "keys": ["primary+shift+y", "b"],
+        "command": "show_overlay",
+        "context": [{"key": "gai_command_shortcut", "operand": true}],
+        "args": {"overlay": "command_palette", "command": "gai_combined_edit_code_generator"}
+    },
+    {
+        "keys": ["primary+shift+y", "q"],
+        "command": "show_overlay",
+        "context": [{"key": "gai_command_shortcut", "operand": true}],
+        "args": {"overlay": "command_palette", "command": "gai_ask"}
+    },
+    {
+        "keys": ["primary+shift+y", "m"],
+        "command": "gai_select_model",
+        "context": [{"key": "gai_command_shortcut", "operand": true}]
+    },
+    {
+        "keys": ["primary+shift+y", "t"],
+        "command": "gai_set_thinking",
+        "context": [{"key": "gai_command_shortcut", "operand": true}]
+    },
+    {
+        "keys": ["primary+shift+y", "x"],
+        "command": "gai_cancel_task",
+        "context": [{"key": "gai_command_shortcut", "operand": true}]
+    },
+    {
+        "keys": ["primary+shift+y", "s"],
+        "command": "gai_show_questions",
+        "context": [{"key": "gai_command_shortcut", "operand": true}]
+    },
+    {
+        "keys": ["primary+shift+y", "h"],
+        "command": "gai_collapse_questions",
+        "context": [{"key": "gai_command_shortcut", "operand": true}]
+    },
+    {
+        "keys": ["primary+shift+y", "c"],
+        "command": "gai_close_questions",
+        "context": [{"key": "gai_command_shortcut", "operand": true}]
+    },
+    {
+        "keys": ["primary+shift+y", "n"],
+        "command": "gai_next_generation",
+        "context": [{"key": "gai_command_shortcut", "operand": true}]
+    },
+    {
+        "keys": ["primary+shift+y", "p"],
+        "command": "gai_previous_generation",
+        "context": [{"key": "gai_command_shortcut", "operand": true}]
+    },
+    {
+        "keys": ["primary+shift+y", "v"],
+        "command": "gai_choose_generation",
+        "context": [{"key": "gai_command_shortcut", "operand": true}]
+    },
+    {
+        "keys": ["pageup"],
+        "command": "gai_page_quick_panel",
+        "context": [{"key": "gai_quick_panel", "operand": true}, {"key": "overlay_has_focus", "operand": true}],
+        "args": {"forward": false}
+    },
+    {
+        "keys": ["pagedown"],
+        "command": "gai_page_quick_panel",
+        "context": [{"key": "gai_quick_panel", "operand": true}, {"key": "overlay_has_focus", "operand": true}],
+        "args": {"forward": true}
+    }
+]

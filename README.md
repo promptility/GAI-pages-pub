@@ -2,7 +2,9 @@
 
 GAI sends selected text regions to an OpenAI-compatible Chat Completions endpoint and inserts the answer into the editor. Use it to generate text or code, or edit a selection with an instruction. Requests run on a background event loop; selected HTTP endpoint tools and MCP tools can participate in the same interaction.
 
-This checkout includes the MCP integration and test repairs on `dev/enable_mcp`. Installing an older tagged release does not necessarily include these changes. The code has automated coverage on Python 3.12 and 3.14; the editor plugin targets Sublime's Python 3.14 host. The automated editor tests use Sublime stubs, so validate a release in Sublime before distributing it.
+GAI supports HTTP endpoint tools and MCP tools. The automated suite covers Python 3.12 and 3.14. The editor plugin targets Sublime's Python 3.14 host. Validate release candidates in Sublime before distributing them.
+
+[Report a bug or request a feature](https://github.com/promptility/GAI-issues/issues).
 
 ## Buffer models and shortcuts
 
@@ -28,14 +30,20 @@ windows use session identity tokens. Cloned views share a buffer choice.
 **GAI: Unset model ...** removes the cached choice. Clearing Sublime's cache is
 safe and restores normal defaults after reload. Credentials are never cached.
 
-Keyboard shortcuts are disabled by default. Run **GAI: Enable keybindings ...**
-to enable them, or **GAI: Disable keybindings** to turn them off again.
-Use **GAI: Edit Keybindings ...** to edit the `shortcuts` section in your GAI
-user settings, with the defaults shown alongside. These actions are also available
-under **Preferences → Package Settings → GAI**, including **Key Bindings** for
-customization.
+Keyboard shortcuts are disabled on first installation. Run **GAI: Enable
+keybindings ...** to install the shipped [keymap example](https://github.com/promptility/GAI-pages-pub/blob/main/GAI.sublime-keymap.example).
+To customize it, run **GAI: Edit Keybindings ...**, save your personal copy,
+then run Enable again. You can also install the example manually.
 
-Once enabled, default shortcuts use **Ctrl+Shift+Y**, release it, then press:
+**GAI: Disable keybindings** removes the dedicated GAI keymap. If Enable or
+Disable would change a keymap that differs from the selected example,
+GAI asks first and saves a backup if you proceed. See the
+[keyboard shortcut guide](https://github.com/promptility/GAI-pages-pub/blob/main/CONFIGURATION.md#keyboard-shortcuts) for the manual
+install, backup recovery, and migration steps. You can also find the three
+actions under **Preferences → Package Settings → GAI**.
+
+Once enabled, press **Ctrl+Shift+Y** on Windows or Linux, or **Command+Shift+Y**
+on macOS. Release the prefix, then press one of the following keys.
 
 | Key | Command |
 |---|---|
@@ -50,12 +58,14 @@ Once enabled, default shortcuts use **Ctrl+Shift+Y**, release it, then press:
 | S | Show Ask |
 | H | Collapse Ask |
 | C | Close Ask |
+| V | Choose Generation |
+| N | Next Generation |
+| P | Previous Generation |
 
 Ctrl+M is already Sublime's **Jump to Matching Bracket** on all three platforms.
-Ctrl+Shift+Y is unused in the shipped default keymaps checked in Sublime build
-4215. Other installed packages or operating-system bindings may differ.
-See [shortcut configuration](https://github.com/promptility/GAI-pages-pub/blob/main/CONFIGURATION.md#keyboard-shortcuts) to change
-sequences in **GAI: Edit Keybindings ...**, including using Ctrl+M if desired.
+The prefix uses Sublime’s `primary` modifier. The corresponding chord is unused
+in the built-in keymaps checked in Sublime build 4215. Other packages or
+operating-system bindings may differ.
 
 ## Requirements
 
@@ -69,8 +79,8 @@ without a console window. Windows support remains untested in Sublime Text.
 
 ## Start here
 
-1. Follow [installation instructions](https://github.com/promptility/GAI-pages-pub/blob/main/help/INSTALLATION.md): public repository, authenticated private repository, S3 distribution, or manual archive/source installation.
-2. Open **GAI: Settings** from the command palette. Put a JSON **object** in the user settings pane, using [example_config.json](https://github.com/promptility/GAI-pages-pub/blob/main/example_config.json) as a starting point.
+1. Follow [installation instructions](https://github.com/promptility/GAI-pages-pub/blob/main/help/INSTALLATION.md): install through Package Control or download the archive directly.
+2. Open **GAI: Settings** or **Preferences: GAI Settings** from the command palette. Put a JSON **object** in the user settings pane, using [example_config.json](https://github.com/promptility/GAI-pages-pub/blob/main/example_config.json) as a starting point.
 3. Replace the API-key placeholder. Select a provider from the [vendor examples](https://github.com/promptility/GAI-pages-pub/blob/main/help/PROVIDERS.md).
 4. Select one or more non-empty text regions. Run **GAI: Generate text**, **GAI: Instruct ...**, or **GAI: Edit ...**.
 
@@ -188,16 +198,16 @@ the picker are not undone. Request regions follow intervening buffer edits.
 
 | Task | Guide |
 |---|---|
-| Install from public/private repositories, S3, or manually | [Installation](https://github.com/promptility/GAI-pages-pub/blob/main/help/INSTALLATION.md) |
+| Install through Package Control or from a direct download | [Installation](https://github.com/promptility/GAI-pages-pub/blob/main/help/INSTALLATION.md) |
 | Configure endpoints, model presets, prompts, timeouts, and output | [Configuration](https://github.com/promptility/GAI-pages-pub/blob/main/CONFIGURATION.md) |
 | OpenAI, OpenRouter, Azure, Gemini, Groq, Claude, and local HTTPS | [Provider examples](https://github.com/promptility/GAI-pages-pub/blob/main/help/PROVIDERS.md) |
 | HTTP tools, MCP servers, filtering, and execution | [Tools and MCP](https://github.com/promptility/GAI-pages-pub/blob/main/help/TOOLS.md) |
-| Run HTTP addition/echo and MCP deployment checks with sample settings | [Deployment tests](https://github.com/promptility/GAI-pages-pub/blob/main/deployment-tests/README.md) |
-| Set up Python, tests, and a live development checkout | [Development](https://github.com/promptility/GAI-pages-pub/blob/main/help/DEVELOPMENT.md) |
-| Enforce 95% coverage for master merges and releases | [Coverage gate](https://github.com/promptility/GAI-pages-pub/blob/main/help/DEVELOPMENT.md#required-coverage-gate) |
-| Build an archive, validate it, and create a release | [Releases](https://github.com/promptility/GAI-pages-pub/blob/main/help/RELEASING.md) |
-| Host on private S3 and configure Sublime clients | [Private distribution](https://github.com/promptility/GAI-pages-pub/blob/main/help/README-private-repo-setup.md) |
-| Publish a public repository or submit to Package Control | [Public distribution](https://github.com/promptility/GAI-pages-pub/blob/main/help/PUBLISHING.md) |
+| Run HTTP addition/echo and MCP deployment checks with sample settings | Deployment tests |
+| Set up Python, tests, and a live development checkout | Development |
+| Enforce 95% coverage for master merges and releases | Coverage gate |
+| Build an archive, validate it, and create a release | Releases |
+| Host on private S3 and configure Sublime clients | Private distribution |
+| Publish a public repository or submit to Package Control | Public distribution |
 
 ## Commands and behavior
 
@@ -245,7 +255,7 @@ and Instruct. Run **GAI: Enable Multi Generation** for the current buffer; the
 preference survives restarts in Sublime's cache. **GAI: Set Multi Generation count ...**
 chooses 2–16 sequences for this buffer or restores the configured number; the
 choice also survives restarts. Use **GAI: Choose Generation ...**,
-or Ctrl+Shift+Y then V, to choose an alternative. Ctrl+Shift+Y then N/P cycles
+or the GAI shortcut prefix followed by V, to choose an alternative. The prefix followed by N/P cycles
 forward/backward through alternatives near the cursor. **GAI: Disable Multi
 Generation** restores one response per request. Ask conversations are unaffected.
 See [configuration](https://github.com/promptility/GAI-pages-pub/blob/main/CONFIGURATION.md#multi-generation) for sampling and provider fallback.

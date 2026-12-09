@@ -7,7 +7,7 @@ header { display: flex; justify-content: space-between; padding: 28px 0; border-
 header a:first-child { font-weight: 850; letter-spacing: .08em; text-decoration: none; }
 main { padding-top: 64px; }
 .eyebrow { font-size: .75rem; letter-spacing: .14em; font-weight: 700; }
-h1 { font-size: clamp(2.5rem, 7vw, 4.6rem); line-height: 1.08; letter-spacing: -.055em; margin: 24px 0; }
+h1 { font-size: clamp(1.25rem, 5vw, 3rem); line-height: 1.08; letter-spacing: -.055em; margin: 24px 0; }
 .intro { font-size: 1.2rem; max-width: 700px; }
 .actions { display: flex; align-items: center; flex-wrap: wrap; gap: 22px; margin: 32px 0 64px; }
 .button { padding: 12px 20px; background: #126455; color: white; border-radius: 5px; text-decoration: none; font-weight: 650; }

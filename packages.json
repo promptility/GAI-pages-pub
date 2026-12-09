@@ -7,6 +7,7 @@
       "author": "Promptility",
       "homepage": "https://promptility.github.io/GAI-pages-pub/",
       "issues": "https://github.com/promptility/GAI-issues/issues",
+      "readme": "https://raw.githubusercontent.com/promptility/GAI-pages-pub/main/package/README.md",
       "releases": [
         {
           "version": "1.2.1",

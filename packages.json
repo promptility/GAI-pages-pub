@@ -3,20 +3,20 @@
   "packages": [
     {
       "name": "GAI",
-      "description": "General AI",
+      "description": "Work together with AI. Generate, edit, and discuss text without leaving your editor. GAI connects Sublime Text to OpenAI-compatible Chat Completions endpoints.",
       "author": "Promptility",
       "homepage": "https://promptility.github.io/GAI-pages-pub/",
       "issues": "https://github.com/promptility/GAI-issues/issues",
       "readme": "https://raw.githubusercontent.com/promptility/GAI-pages-pub/main/package/README.md",
       "releases": [
         {
-          "version": "1.2.1",
-          "date": "2026-12-07 00:00:00",
+          "version": "1.2.2",
+          "date": "2026-12-09 23:40:00",
           "sublime_text": ">=4213",
           "platforms": [
             "*"
           ],
-          "url": "https://sos-ch-dk-2.exo.io/promptility-assets/GAI/releases/v1.2.1/gai.sublime-package?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=EXO79309f0ee12d77aee4685818%2F20261207%2Fch-dk-2%2Fs3%2Faws4_request&X-Amz-Date=20261207T141054Z&X-Amz-Expires=17280000&X-Amz-SignedHeaders=host&x-id=GetObject&X-Amz-Signature=1a5437c784be3dd8a2c528b7a8a796d813e1a2b872629ee3d68f8d649aa4fa26\n"
+          "url": "https://sos-ch-dk-2.exo.io/promptility-assets/GAI/releases/v1.2.2/gai.sublime-package?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=EXO79309f0ee12d77aee4685818%2F20261209%2Fch-dk-2%2Fs3%2Faws4_request&X-Amz-Date=20261209T234657Z&X-Amz-Expires=17280000&X-Amz-SignedHeaders=host&x-id=GetObject&X-Amz-Signature=1c3753eedf51226a441bc2e8b1be1367b813db396520cc0642a8f28f878ef3aa\n"
         }
       ]
     }

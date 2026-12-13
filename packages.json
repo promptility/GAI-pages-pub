@@ -16,7 +16,7 @@
           "platforms": [
             "*"
           ],
-          "url": "https://sos-ch-dk-2.exo.io/promptility-assets/GAI/releases/v1.2.2/gai.sublime-package?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=EXO79309f0ee12d77aee4685818%2F20261209%2Fch-dk-2%2Fs3%2Faws4_request&X-Amz-Date=20261209T234657Z&X-Amz-Expires=17280000&X-Amz-SignedHeaders=host&x-id=GetObject&X-Amz-Signature=1c3753eedf51226a441bc2e8b1be1367b813db396520cc0642a8f28f878ef3aa\n"
+          "url": "https://sos-ch-dk-2.exo.io/promptility-assets/GAI/releases/v1.2.2/gai.sublime-package?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=EXO79309f0ee12d77aee4685818%2F20261209%2Fch-dk-2%2Fs3%2Faws4_request&X-Amz-Date=20261209T234657Z&X-Amz-Expires=17280000&X-Amz-SignedHeaders=host&x-id=GetObject&X-Amz-Signature=1c3753eedf51226a441bc2e8b1be1367b813db396520cc0642a8f28f878ef3aa"
         }
       ]
     }

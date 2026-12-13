@@ -21,35 +21,16 @@ Control: Satisfy Libraries** after copying the archive.
 
 ## Connect a provider
 
-1. Run **GAI: Settings** or **Preferences: GAI Settings** from the Command
-   Palette.
-2. In the right-hand **User** pane, paste the JSON object below into a fresh
-   settings file. If you already have settings, add or update the relevant
-   fields in that object.
-3. Replace the API key placeholder with your provider's API key and save.
-   Use a model available to your account. Keep the key in your local user
-   settings.
+OpenRouter is the default provider. The **GAI API Key Setup** tab explains how
+to add a key.
 
-This example uses OpenAI. For other providers, change the hostname, endpoint
-path, key, and model together. The hostname can include a port. Put the path
-and any required query string in `open_ai_endpoint`. GAI connects over HTTPS.
+1. Run **GAI: Settings** from the Command Palette.
+2. In the **User** pane, replace the OpenRouter key placeholder in
+   `oai.open_ai_key` and save.
+3. To use OpenAI, Google Gemini, or Vercel AI Gateway, uncomment the provider block in
+   the User settings template, add its key, and choose it with **GAI: Select model ...**.
 
-```json
-{
-  "oai": {
-    "open_ai_base": "api.openai.com",
-    "open_ai_endpoint": "/v1/chat/completions",
-    "open_ai_key": "REPLACE_WITH_OPENAI_API_KEY",
-    "model": "gpt-4.1-mini"
-  },
-  "alternates": {
-    "default": ""
-  }
-}
-```
-
-See [provider examples](https://github.com/promptility/GAI-pages-pub/blob/main/help/PROVIDERS.md) for other connections and
-[example_config.json](https://github.com/promptility/GAI-pages-pub/blob/main/example_config.json) for a fuller starting point.
+See the [User settings template](https://github.com/promptility/GAI-pages-pub/blob/main/examples/user.sublime-settings) and [provider guide](https://github.com/promptility/GAI-pages-pub/blob/main/help/PROVIDERS.md).
 
 ## Try it
 

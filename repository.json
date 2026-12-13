@@ -10,8 +10,8 @@
       "readme": "https://raw.githubusercontent.com/promptility/GAI-pages-pub/main/package/README.md",
       "releases": [
         {
-          "version": "1.2.2",
-          "date": "2026-12-09 23:40:00",
+          "version": "1.3.0",
+          "date": "2026-12-13 22:00:00",
           "sublime_text": ">=4213",
           "python_versions": [
             "3.14"
@@ -26,8 +26,8 @@
             "pyzmq",
             "Markdown"
           ],
-          "url": "https://sos-ch-dk-2.exo.io/promptility-assets/GAI/releases/v1.2.2/gai.sublime-package?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=EXO79309f0ee12d77aee4685818%2F20261209%2Fch-dk-2%2Fs3%2Faws4_request&X-Amz-Date=20261209T234657Z&X-Amz-Expires=17280000&X-Amz-SignedHeaders=host&x-id=GetObject&X-Amz-Signature=1c3753eedf51226a441bc2e8b1be1367b813db396520cc0642a8f28f878ef3aa",
-          "sha256": "49fcb40541c41df9a49a70bbd2981325b4ff79376c6614ba1bfa4ca49655d495"
+          "url": "https://sos-ch-dk-2.exo.io/promptility-assets/GAI/releases/v1.3.0/gai.sublime-package?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=EXO79309f0ee12d77aee4685818%2F20261213%2Fch-dk-2%2Fs3%2Faws4_request&X-Amz-Date=20261213T225652Z&X-Amz-Expires=31536000&X-Amz-SignedHeaders=host&x-id=GetObject&X-Amz-Signature=1c90d70eb81bec62de6bab91242807ffb13b6656d54f80f14a38bacfb1af49ed",
+          "sha256": "290fb65990a55125697161dc231206d061e52ca56b192fef086c2f28de56cdfe"
         }
       ]
     }

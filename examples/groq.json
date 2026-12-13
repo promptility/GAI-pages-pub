@@ -1,7 +1,4 @@
 {
-  "operation": {
-    "log_level": "info"
-  },
   "__meta__": {
     "target_prio_str_keys": [
       "prompt"

@@ -12,6 +12,7 @@ GAI sends non-streaming Chat Completions over HTTPS, with `model`, `messages`, `
 |---|---|---|---|
 | OpenAI | `api.openai.com` | `/v1/chat/completions` | [openai.json](https://github.com/promptility/GAI-pages-pub/blob/main/examples/openai.json) |
 | OpenRouter | `openrouter.ai` | `/api/v1/chat/completions` | [openrouter.json](https://github.com/promptility/GAI-pages-pub/blob/main/examples/openrouter.json) |
+| Vercel AI Gateway | `ai-gateway.vercel.sh` | `/v1/chat/completions` | [User settings template](https://github.com/promptility/GAI-pages-pub/blob/main/examples/user.sublime-settings) |
 | Azure OpenAI v1 | `YOUR_RESOURCE.openai.azure.com` | `/openai/v1/chat/completions` | [azure.json](https://github.com/promptility/GAI-pages-pub/blob/main/examples/azure.json) |
 | Gemini OpenAI compatibility | `generativelanguage.googleapis.com` | `/v1beta/openai/chat/completions` | [gemini.json](https://github.com/promptility/GAI-pages-pub/blob/main/examples/gemini.json) |
 | Groq | `api.groq.com` | `/openai/v1/chat/completions` | [groq.json](https://github.com/promptility/GAI-pages-pub/blob/main/examples/groq.json) |

@@ -24,5 +24,6 @@ Open the command palette with **Ctrl+Shift+P** on Windows or Linux, or
 4. Run **Package Control: Satisfy Libraries**. Restart Sublime if Package
    Control asks.
 
-After either installation, open **GAI: Settings** and configure your provider
-in the user pane. See the [configuration guide](https://github.com/promptility/GAI-pages-pub/blob/main/CONFIGURATION.md) to get started.
+The **GAI API Key Setup** tab explains how to add an OpenRouter key in the User
+pane of **GAI: Settings**. The User settings template also has optional OpenAI,
+Google Gemini, and Vercel AI Gateway profiles. See the [configuration guide](https://github.com/promptility/GAI-pages-pub/blob/main/CONFIGURATION.md).

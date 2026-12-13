@@ -2,7 +2,7 @@
 
 GAI can offer configured HTTP endpoint functions and discovered MCP functions to the model in one interaction. The model must support Chat Completions function calling. Select the servers to discover with `mcp_use` and the tools to advertise with `tool_use`; merely defining a server or HTTP tool does not select it.
 
-A full combined configuration is [tools_and_mcp.json](https://github.com/promptility/GAI-pages-pub/blob/main/examples/tools_and_mcp.json). Replace its provider credential, external-interpreter paths, and demo-script path before using it.
+A full combined configuration is [tools_and_mcp.json](https://github.com/promptility/GAI-pages-pub/blob/main/examples/tools_and_mcp.json). It enables `info` logging for the demo. Replace its provider credential, external-interpreter paths, and demo-script path before using it.
 
 ## HTTP endpoint functions
 
@@ -161,8 +161,8 @@ The loop continues until the model stops calling tools or `max_tool_iterations` 
 
 ## Tool logging
 
-Set `operation.log_level` to control tool logging in the Sublime console and
-the optional `operation.log_file`:
+The default `operation.log_level` is `error`. To see tool activity in the
+Sublime console or the optional `operation.log_file`, choose a more verbose level.
 
 | Level | Tool information |
 |---|---|

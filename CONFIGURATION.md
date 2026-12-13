@@ -2,7 +2,23 @@
 
 Open **GAI: Settings** and edit the user file at `Packages/User/GAI.sublime-settings`. The command palette also opens the packaged defaults for reference. The user file must be a JSON object, not an array. Sublime settings allow comments and trailing commas; the downloadable example files are strict JSON.
 
-Copy [example_config.json](https://github.com/promptility/GAI-pages-pub/blob/main/example_config.json), replace its API key, and adjust the model. Complete alternatives are in [examples](https://github.com/promptility/GAI-pages-pub/tree/main/examples) and [the provider guide](https://github.com/promptility/GAI-pages-pub/blob/main/help/PROVIDERS.md). Settings contain literal strings: `${OPENAI_API_KEY}` and `$OPENAI_API_KEY` are not expanded by GAI.
+**GAI: Settings** uses the starter template when the User settings file is new.
+Updates and reinstalls into the same profile preserve existing User settings.
+
+OpenRouter is the only active provider in the shipped settings. In the User pane,
+replace `REPLACE_WITH_OPENROUTER_API_KEY` in `oai.open_ai_key` and save.
+GAI opens the **API Key Setup** tab when the default OpenRouter profile needs a
+key and no enabled alternate has one. Saving a key for either closes the tab.
+
+The [User settings template](https://github.com/promptility/GAI-pages-pub/blob/main/examples/user.sublime-settings) includes commented
+OpenAI, Google Gemini, and Vercel AI Gateway profiles. To use one, uncomment its block
+under `alternates`, replace its key placeholder, and save. Choose it in
+**GAI: Select model ...** or set `alternates.default` to its name. Selecting a
+model with a missing key still reports a request error.
+
+See [example_config.json](https://github.com/promptility/GAI-pages-pub/blob/main/example_config.json), [more examples](https://github.com/promptility/GAI-pages-pub/tree/main/examples), and
+[the provider guide](https://github.com/promptility/GAI-pages-pub/blob/main/help/PROVIDERS.md). Use literal credential strings in the
+User settings. GAI does not expand environment-variable references.
 
 ## Recover from invalid settings
 
@@ -12,8 +28,8 @@ only GAI entry in the command palette. The console explains why GAI is in
 recovery, and GAI stops any pending requests.
 
 Open **GAI: Settings**, fix or remove the invalid entries in the User pane, and
-save. GAI restores its commands and writes a recovery message to the console
-after the settings validate. You can also set the User pane to an empty object
+save. GAI restores its commands and confirms recovery in the status bar after
+the settings validate. You can also set the User pane to an empty object
 (`{}`) to return to the shipped defaults. A model request still needs a valid
 provider credential.
 
@@ -21,7 +37,7 @@ provider credential.
 
 ```json
 {
-  "operation": {"log_level": "info"},
+  "operation": {"log_level": "error"},
   "oai": {
     "open_ai_base": "api.openai.com",
     "open_ai_endpoint": "/v1/chat/completions",
@@ -46,7 +62,7 @@ Values below are code fallbacks when a key is absent. Packaged defaults can supp
 
 | Key | Location | Fallback / meaning |
 |---|---|---|
-| `operation.log_level` | Top level | `debug` in logger setup; use `info`, `warning`, `error`, or `critical` to reduce output |
+| `operation.log_level` | Top level | `error` by default. Also accepts `debug`, `info`, `warning`, and `critical`. |
 | `operation.log_file` | Top level | No file; optional absolute log path in addition to console output |
 | `open_ai_base` | `oai`, command, alternate | Required hostname for model requests |
 | `open_ai_endpoint` | Same | Required Chat Completions path |
@@ -156,6 +172,12 @@ and OpenRouter reasoning.
 Select one or more regions (Generate, Edit, and Instruct also accept empty carets). Edit, Generate, and Instruct submit an independent request for each region, using one alternate selection for the batch. Combined Edit sends the region texts together, separated by blank lines in buffer order, and appends one answer after the last region. Its final selection may be an empty caret marking the output location; earlier selections must contain text. The caret is excluded from the collated input. It uses `command_edits` settings and always preserves the source selections.
 
 Each request contains a system message from `persona` and a user message consisting of `prompt`, the optional Edit or Instruct instruction, and the selection, separated by newlines. `keep_prompt_text: true` preserves the selection. Generate appends its answer with a blank line separator; Edit normally replaces the selection (`keep_prompt_text: false`). With selected text, Instruct appends its answer with a blank line separator, preserving the selection even if `keep_prompt_text` is false. When all selections are empty carets, Generate and Instruct use one snapshot of the entire buffer as context and insert independent answers directly at each caret without adding a separator or duplicating the buffer, even when `keep_prompt_text` is true. If any text is selected, this fallback does not apply; existing per-region validation and behavior remain unchanged, including mixed Instruct selections and carets. Multiple carets and mixed selections create independent requests. It uses `command_instruct` settings and an independent per-window recent-instruction list (up to nine), with the same arrow-key recall and Enter-to-submit behavior as Edit. In Edit, Combined Edit, Instruct, and Question palettes, **Tab** cycles forward through recent prompts and **Shift+Tab** cycles backward, wrapping around. Long-prompt previews wrap to the input width and retain the three-line limit.
+
+Pinned prompts appear ahead of recent history in Edit, Combined Edit, Instruct,
+and Ask. **GAI: Pin Recent Prompt ...** takes a prompt from the current window’s
+instruction history or the current buffer’s Ask history. The shared list is
+stored in `Packages/User/GAI-pinned-prompts.json` and persists across sessions.
+**GAI: Unpin Prompt ...** removes the shared pin while preserving recent history.
 
 When every selection is an empty caret, **Edit** uses and targets the entire
 buffer with one request, regardless of the number of carets. Its response

@@ -80,8 +80,8 @@ without a console window. Windows support remains untested in Sublime Text.
 ## Start here
 
 1. Follow [installation instructions](https://github.com/promptility/GAI-pages-pub/blob/main/help/INSTALLATION.md): install through Package Control or download the archive directly.
-2. Open **GAI: Settings** or **Preferences: GAI Settings** from the command palette. Put a JSON **object** in the user settings pane, using [example_config.json](https://github.com/promptility/GAI-pages-pub/blob/main/example_config.json) as a starting point.
-3. Replace the API-key placeholder. Select a provider from the [vendor examples](https://github.com/promptility/GAI-pages-pub/blob/main/help/PROVIDERS.md).
+2. Open **GAI: Settings** and fill in the OpenRouter key placeholder in the User pane. The **GAI API Key Setup** tab explains where to get a key and how to save it.
+3. To use another provider, uncomment an OpenAI, Google Gemini, or Vercel AI Gateway profile in the [User settings template](https://github.com/promptility/GAI-pages-pub/blob/main/examples/user.sublime-settings), add its key, and choose it with **GAI: Select model ...**. See the [provider guide](https://github.com/promptility/GAI-pages-pub/blob/main/help/PROVIDERS.md) for more configurations.
 4. Select one or more non-empty text regions. Run **GAI: Generate text**, **GAI: Instruct ...**, or **GAI: Edit ...**.
 
 With multiple selections, **Edit** applies the same instruction independently to
@@ -183,6 +183,14 @@ for Edit/Combined Edit, `gai_instruct_history_prompts` for Instruct).
 Buffers in the same window share history; separate windows have independent
 lists, even when they open the same project or file. The old global history file
 is no longer used. Drafts and cancelled input are not added.
+
+Run **GAI: Pin Recent Prompt ...** to save an instruction from this window’s
+Edit, Combined Edit, or Instruct history, or a question from the current buffer’s
+Ask history. Pins appear first in all four command palettes, across windows,
+buffers, and Sublime restarts. Use **↑/↓** or **Tab** to recall a pin, edit it if
+needed, and press **Enter** to submit. Use **GAI: Unpin Prompt ...** to remove a
+pin. It can still appear in the recent history where it was used. Pins are stored
+locally in `Packages/User/GAI-pinned-prompts.json`.
 
 
 Run **GAI: Cancel task ...** to list pending requests in the current window,

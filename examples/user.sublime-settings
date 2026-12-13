@@ -1,0 +1,39 @@
+{
+    // Add your OpenRouter key to use the default profile.
+    "oai": {
+        "open_ai_base": "openrouter.ai",
+        "open_ai_endpoint": "/api/v1/chat/completions",
+        "open_ai_key": "REPLACE_WITH_OPENROUTER_API_KEY",
+        "model": "openai/gpt-4.1-mini",
+        "temperature": 0.2,
+        "max_tokens": 2000,
+        "max_seconds": 120,
+        "http_timeout": 60
+    },
+    "alternates": {
+        // Keep an empty default to use OpenRouter, or name an enabled alternate.
+        "default": "",
+
+        // To enable an alternate, uncomment its entire block and enter its key.
+        // "OpenAI": {
+        //     "open_ai_base": "api.openai.com",
+        //     "open_ai_endpoint": "/v1/chat/completions",
+        //     "open_ai_key": "REPLACE_WITH_OPENAI_API_KEY",
+        //     "model": "gpt-4.1-mini"
+        // },
+
+        // "Gemini": {
+        //     "open_ai_base": "generativelanguage.googleapis.com",
+        //     "open_ai_endpoint": "/v1beta/openai/chat/completions",
+        //     "open_ai_key": "REPLACE_WITH_GEMINI_API_KEY",
+        //     "model": "gemini-3.1-flash-lite"
+        // },
+
+        // "Vercel AI Gateway": {
+        //     "open_ai_base": "ai-gateway.vercel.sh",
+        //     "open_ai_endpoint": "/v1/chat/completions",
+        //     "open_ai_key": "REPLACE_WITH_VERCEL_API_KEY",
+        //     "model": "google/gemini-3.1-flash-lite"
+        // },
+    }
+}
